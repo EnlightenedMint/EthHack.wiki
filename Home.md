@@ -1,5 +1,9 @@
 Welcome to the EthHack wiki!
- 
+
+[Passive-Recon](https://github.com/EnlightenedMint/EthHack/wiki/Passive-Recon)
+***
+
+
 Week 2:
 
 [Host-Discovery](https://github.com/EnlightenedMint/EthHack/wiki/Host-Discovery)
