@@ -1,6 +1,6 @@
 ### Grabing password hashes:
-
-
+`tail -n 3 /etc/passwd`
+`tail -n 3 /etc/shadow`
 ### /etc/shadow file format:
 ```
 bill:$6$.n.:17736:0:99999:7:::
@@ -48,7 +48,21 @@ The /etc/shadow file should not be edited by hand unless you know what you are d
 Source: https://linuxize.com/post/etc-shadow-file/
 
 ### Use of unshadow
+Unshadow combines /etc/shadow & /etc/passwd so that John can use them. 
+`unshadow password-file shadow-file`
 
 ### Cracking with John
+The three main methods used by John the Ripper to break passwords are incremental, wordlist, and single crack. If you need to crack a complete password file, the single crack mode is the fastest and best option. The hash is compared to a list of potential password matches in wordlist mode. The most powerful mode, incremental, might not conclude. This is the standard brute force method, which attempts every character combination until it produces an outcome.
 
+`john passwordfile` - single crack
+
+`john passwordfile –wordlist=”wordlist.txt”` - wordlist
+
+`john --incremental passwordfile` = incremental
+
+`john –show passwordfile` - viewoutput
 ### Cracking with hashcat
+`hashcat [options]... hash|hashfile|hccapxfile [dictionary|mask|directory]...` | `hashcat -m 1800 -a 0 -o cracked.txt unshadow.txt /usr/share/wordlists/rockyou.txt `
+
+### Reflection:
+The hardest part of the lab is the long wait times for the programs to run through any large wordlists. I plan on using other systems to handle the cracking in the future. As for password managers, I like them and use them myself. I find it nice that I can use a many long, complex passwords that I don't have the burden of remembering. Instead, I only have the burden of remembering one complex password.
